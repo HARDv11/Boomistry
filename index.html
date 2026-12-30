@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <title>Boomistry</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#231d18"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:title" content="Boomistry: Ланцюгова реакція"><meta property="og:description" content="Покроковий бій з вибухами. Тебе кличуть у кімнату">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800;900&display=swap">
@@ -60,6 +61,7 @@ p{margin:0}#sub{font-size:28px;font-weight:800;color:var(--straw);margin-top:-6p
 #room{place-content:center;background:#1b1511d9}#room>div{width:min(420px,calc(100vw - 32px));display:grid;gap:14px}#rst{font-size:24px}#rlink{font:600 17px/1.2 ui-monospace,monospace;height:48px;border:0;border-radius:8px;padding:0 12px;background:#0007;color:var(--straw);width:100%;user-select:text;-webkit-user-select:text}#rbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}#rbtn #rsend[hidden]+#rcopy{grid-column:1/-1}
 #net{position:fixed;left:8px;top:58px;height:32px;font-size:17px;pointer-events:none}#net::before{content:'';width:10px;height:10px;border-radius:50%;background:#e9b44c}#net{grid-auto-flow:column;gap:7px}#net[data-s=d]::before{background:#93cf4a}#net[data-s=x]::before{background:#ef5b46}
 #wait{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);background:#231d18f0;border-radius:8px;padding:14px 20px;font-size:26px;font-weight:800;text-align:center;width:max-content;max-width:88vw;pointer-events:none}.opt{display:grid;grid-template-columns:62px 1fr;gap:6px 8px;align-items:center}.opt b{font-weight:800}.two{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
+#fs{position:fixed;right:8px;top:100px;z-index:2}body:has(#menu:not([hidden])) #fs,body:has(#room:not([hidden])) #fs{top:10px}body:has(#over:not([hidden])) #fs{display:none}
 #wx{position:fixed;right:8px;top:58px;height:36px;font-size:18px}
 #help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#f1d58a}#help ul{margin:0;padding-left:18px;display:grid;gap:6px}
 #help{font-size:18px;color:#e9dcc0}
@@ -73,7 +75,7 @@ p{margin:0}#sub{font-size:28px;font-weight:800;color:var(--straw);margin-top:-6p
 <div class="chip" id="wind" title="Вітер"><svg viewBox="0 0 34 14"><path d="M2 7h26M22 2l7 5-7 5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span></span></div>
 <div class="chip" id="clock">45</div>
 <button class="chip" id="mute" aria-label="Звук"></button><button class="chip" id="quit" aria-label="Меню">Меню</button></div></div>
-<button class="chip" id="wx" hidden></button><div id="say" role="status"></div><div id="hint" hidden></div>
+<button class="chip" id="wx" hidden></button><button class="chip" id="fs" hidden></button><div id="say" role="status"></div><div id="hint" hidden></div>
 <div id="panel" hidden>
 <div id="move"><button id="ml" aria-label="Ліворуч"><svg viewBox="0 0 24 24"><path d="M17 3 6 12l11 9z" fill="currentColor"/></svg></button><button id="mj" aria-label="Стрибок"><svg viewBox="0 0 24 24"><path d="M3 21C4 10 9 6 15 6V1l8 8-8 8v-5c-6 0-9 3-12 9z" fill="currentColor"/></svg></button><button id="mr" aria-label="Праворуч"><svg viewBox="0 0 24 24"><path d="m7 3 11 9-11 9z" fill="currentColor"/></svg></button><i title="Запас ходу"><b id="stam"></b></i></div>
 <div id="arms"><div id="tabs"></div><div id="tray"></div></div><button id="fire">Вогонь<small></small></button></div>
@@ -1129,6 +1131,14 @@ const ONL=/^https?:$/.test(location.protocol)&&!!window.isSecureContext&&!!windo
 function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!document.hidden){slowT+=dt;if(++slowN>=90){if(slowT/slowN>.03&&qual>0){qual--;size()}slowN=slowT=0}}let sc=1;if(slow>0){slow-=dt;sc=.35}else if(state==='aim'&&team()?.bot)sc=1.5;if(play1);else if(N.on)nframe(dt,sc);else{acc+=dt*sc;while(acc>=STEP){acc-=STEP;step(STEP)}}if(!play1)moveCam(dt);if(play1)drawReplay(dt);else{draw();snap()}if(!window.__stop)requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{last=performance.now()});addEventListener('contextmenu',e=>e.preventDefault());addEventListener('blur',()=>{for(const k in keys)if(!demo&&(N.on||human()))setK(k,false)});
 window.bataliia={step:n=>{for(let i=0;i<n;i++){step(STEP);moveCam(STEP)}if(!window.__nodraw)draw()},shoot,choose,get s(){return{state,G0,shots,fx,gas,drops,shC,liC,floats,wd,bodies,blds,bridge,liqAt:liq,get litN(){return litN},cam,wind,demo,wxId,mapId,props,crates,lamps,W,steam,best,rec,play1,trees,hearth,nas,blobs,waves,mask}},fnc:{next,quake,flood,strike,steamAt,snap,replay,drawReplay,score,embers,recEnd,spawnWave,keys,hookRay,wnd:v=>wind=v,isHid:u=>hidden(u),topple,ragStart,ragPush,ember2,closed,gasAt},N,link,ntick,nhash,capture,packS,packed,unpacked,loadSnap,need,cfg,start,solid,theme:i=>{for(let j=0;j<3;j++)THEMES[j]=THEMES[i]}};
+
+// ---------- повний екран ----------
+// На телефоні вмикаємо самі з першого дотику в бою; якщо вийшли жестом «назад», більше не нав'язуємо
+const fsOK=!!document.fullscreenEnabled,fsUI=()=>{const on=!!document.fullscreenElement,b=$('fs');b.hidden=!fsOK||matchMedia('(display-mode: fullscreen)').matches&&!on;b.setAttribute('aria-label',on?'Вийти з повного екрана':'На весь екран');b.innerHTML=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="${on?'M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6':'M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6'}"/></svg>`};
+let fsNo=false;const fsGo=()=>document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+$('fs').onclick=e=>{e.stopPropagation();if(document.fullscreenElement){fsNo=true;document.exitFullscreen()}else{fsNo=false;fsGo()}};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!document.hidden)fsNo=true;fsUI();size()});
+document.addEventListener('click',e=>{if(fsOK&&!fsNo&&!demo&&!document.fullscreenElement&&matchMedia('(pointer: coarse)').matches&&!e.target.closest?.('#fs'))fsGo()});fsUI();
 size();menu();if(ONL)fromHash();requestAnimationFrame(frame);
 }
 </script></body></html>
